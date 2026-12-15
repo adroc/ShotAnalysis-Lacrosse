@@ -16,7 +16,7 @@ An interactive shot-analytics dashboard for lacrosse, built on **Google Sheets +
 
 | Filters | Summary stats | Player stats |
 | --- | --- | --- |
-| ![Filters](docs/screenshots/filters.png) | ![Summary stats](docs/screenshots/summary-stats.png) | ![Player stats](docs/screenshots/player-stats.png) |
+| ![Filters](filters.png) | ![Summary stats](summary-stats.png) | ![Player stats](player-stats.png) |
 
 ## How it works
 
