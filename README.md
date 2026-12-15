@@ -65,7 +65,7 @@ These columns are **optional** but used by the filters and the export:
 | --- | --- | --- |
 | `Hand/angles` | Three-letter code for the shooting hand and stick path (see [Hand/angles codes](#handangles-codes)). Shown in the export. | `LHL`, `RMH`, `CHL` |
 | `est time in game` | Estimated time of the shot. Used to sort shots within a quarter. | `5.31` |
-| `Situation` | Game situation. Blank means a set play or nothing specific of note. Fills the Situation filter. | `Unsettled`, `ManUp`, or blank |
+| `Situation` | Game situation. Blank means a set play or nothing specific of note. Fills the Situation filter. | `Unsettled`, `ManUp`, `EmptyNet`, `FlagDown`, `ManDown` , `ShortTime` , etc  |
 
 ### Hand/angles codes
 
