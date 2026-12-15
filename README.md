@@ -2,7 +2,7 @@
 
 An interactive shot-analytics dashboard for lacrosse, built on **Google Sheets + Google Apps Script**. Log every shot in a spreadsheet (who took it, where on the field, and what happened) and the dashboard turns it into a shot map, shooting percentages, and per-player breakdowns you can filter by game, quarter, player, outcome, and situation.
 
-![Shot map](docs/screenshots/shot-map.png)
+![Shot map](shot-map.png)
 
 ## Features
 
