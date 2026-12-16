@@ -141,7 +141,7 @@
         </div>
       </div>
     </header>
-
+ 
     <!-- Main Content -->
     <main class="container mx-auto px-4 py-6">
       <!-- Filters Section -->
@@ -225,13 +225,16 @@
             </button>
         </div>
       </section>
-
+ 
       <!-- Main Dashboard Area -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <!-- Shot Map Section -->
         <div class="lg:col-span-2">
           <div class="bg-white rounded-lg shadow-md p-6 transition-all duration-200">
-            <h2 class="text-xl font-semibold mb-4">Shot Map</h2>
+            <div class="flex justify-between items-baseline mb-4">
+              <h2 class="text-xl font-semibold">Shot Map</h2>
+              <span id="mapShotCount" class="text-sm text-gray-500"></span>
+            </div>
             <div class="shot-map relative" id="shotMapContainer">
               <div class="loading">
                 <div class="spinner"></div>
@@ -239,7 +242,7 @@
             </div>
           </div>
         </div>
-
+ 
         <!-- Stats Cards Section -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
           <div class="stat-card bg-white rounded-lg shadow-md p-6 transition-all duration-200">
@@ -265,7 +268,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- Player Stats Chart -->
       <section class="mb-8 bg-white rounded-lg shadow-md p-6 transition-all duration-200">
         <h2 class="text-xl font-semibold mb-4">Player Stats</h2>
@@ -273,7 +276,7 @@
           <canvas id="playerChart"></canvas>
         </div>
       </section>
-
+ 
       <!-- Shot Data Table (Hidden but exportable) -->
       <section class="bg-white rounded-lg shadow-md p-6 transition-all duration-200">
         <div class="flex justify-between items-center mb-4">
@@ -308,7 +311,7 @@
         </div>
       </section>
     </main>
-
+ 
     <!-- Footer -->
     <footer class="bg-gray-800 text-white py-6 mt-8">
       <div class="container mx-auto px-4">
@@ -316,7 +319,7 @@
       </div>
     </footer>
   </div>
-
+ 
   <!-- JavaScript -->
   <script>
     // Global variables
@@ -343,7 +346,7 @@
       
       // Redraw chart to update colors
       if (playerChart) {
-        updatePlayerChart(getFilteredData());
+        updatePlayerChart(getFilteredData({ includeOutcome: false }));
       }
       
       // Redraw shot map
@@ -470,7 +473,10 @@
       });
     }
     
-    function getFilteredData() {
+    // Outcome checkboxes only decide which dots are drawn on the shot map.
+    // Stats (Total Shots, Goals, Shooting %, player breakdown, chart) pass
+    // { includeOutcome: false } so they always count every shot taken.
+    function getFilteredData({ includeOutcome = true } = {}) {
       const gameFilter = document.getElementById('gameSelect').value;
       const quarterFilter = document.getElementById('quarterSelect').value;
       const situationFilter = document.getElementById('situationSelect').value;
@@ -506,7 +512,7 @@
         }
         
         // Outcome filter (checkboxes)
-        if (!allOutcomesChecked && selectedOutcomes.length > 0) {
+        if (includeOutcome && !allOutcomesChecked && selectedOutcomes.length > 0) {
           if (!selectedOutcomes.includes(shot.outcome)) return false;
         }
         
@@ -549,6 +555,7 @@
     
     function updateDashboard() {
       const filteredData = getFilteredData();
+      const statsData = getFilteredData({ includeOutcome: false });
       
       // Show loading spinner
       document.querySelector('.loading').style.display = 'flex';
@@ -556,8 +563,9 @@
       // Small delay to allow UI to update
       setTimeout(() => {
         renderShotMap(filteredData);
-        updateStats(filteredData);
-        updatePlayerChart(filteredData);
+        updateMapShotCount(filteredData.length, statsData.length);
+        updateStats(statsData);
+        updatePlayerChart(statsData);
         updateTable(filteredData);
         
         // Hide loading spinner
@@ -799,6 +807,11 @@
         ctx.fillStyle = isDark ? '#f3f4f6' : 'black';
         ctx.fillText(item.label, legendX + 20, y);
       });
+    }
+    
+    function updateMapShotCount(shown, total) {
+      const el = document.getElementById('mapShotCount');
+      el.textContent = shown === total ? '' : `Showing ${shown} of ${total} shots`;
     }
     
     function updateStats(data) {
@@ -1180,3 +1193,4 @@
   </script>
 </body>
 </html>
+ 
